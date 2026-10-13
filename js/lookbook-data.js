@@ -1,5 +1,6 @@
 // HWANG GEUM (황금모피) - Official Lookbook Data
 // Section: HWANG GUM HERITAGE LOOKBOOK
+// Total Curated Looks: 60 (Unique editorial visual archive)
 window.HWANG_GEUM_LOOKBOOK = [
   // ==========================================
   // COAT & JACKET
@@ -228,19 +229,6 @@ window.HWANG_GEUM_LOOKBOOK = [
   {
     id: "look-18",
     lookNumber: "LOOK 18",
-    titleKo: "파스텔 카멜 테일러드 밍크 자켓",
-    titleEn: "Pastel Camel Tailored Mink Jacket",
-    categoryKey: "jacket-coat",
-    categoryLabel: "Coat & Jacket",
-    peltGrade: "Natural Pastel Mink (Full Pelt)",
-    color: "Warm Camel",
-    image: "assets/images/lookbook/lookbook_36.jpg",
-    storeUrl: "https://smartstore.naver.com/goldfur_kr/category/d7adb89b9e1742a58cf32afdde4a6591?cp=1",
-    description: "고급스러운 카멜 베이지 컬러가 선사하는 온화한 기품. 부드러운 가죽 판장 가공으로 가볍고 자연스럽게 드레이프됩니다."
-  },
-  {
-    id: "look-19",
-    lookNumber: "LOOK 19",
     titleKo: "펄 애쉬 테일러드 밍크 자켓",
     titleEn: "Pearl Ash Tailored Mink Jacket",
     categoryKey: "jacket-coat",
@@ -252,8 +240,8 @@ window.HWANG_GEUM_LOOKBOOK = [
     description: "맑고 깨끗한 진줏빛 회색 톤으로 현대적이고 도회적인 세련미를 자아내는 스탠카라 테일러드 자켓입니다."
   },
   {
-    id: "look-20",
-    lookNumber: "LOOK 20",
+    id: "look-19",
+    lookNumber: "LOOK 19",
     titleKo: "미드나잇 블루 밍크 하프 코트",
     titleEn: "Midnight Blue Mink Half Coat",
     categoryKey: "jacket-coat",
@@ -265,8 +253,8 @@ window.HWANG_GEUM_LOOKBOOK = [
     description: "빛의 각도에 따라 은은한 네이비 블루빛이 감도는 특별한 컬러링. 세련된 도시 여성의 감성을 담았습니다."
   },
   {
-    id: "look-21",
-    lookNumber: "LOOK 21",
+    id: "look-20",
+    lookNumber: "LOOK 20",
     titleKo: "슬레이트 사파이어 밍크 코트",
     titleEn: "Slate Sapphire Mink Coat",
     categoryKey: "jacket-coat",
@@ -278,8 +266,8 @@ window.HWANG_GEUM_LOOKBOOK = [
     description: "북유럽 천연 사파이어 밍크의 신비로운 블루그레이 톤. 극도로 촘촘한 언더퍼가 완성하는 소프트한 터치감이 일품입니다."
   },
   {
-    id: "look-22",
-    lookNumber: "LOOK 22",
+    id: "look-21",
+    lookNumber: "LOOK 21",
     titleKo: "실버블루 테일러드 모피 코트",
     titleEn: "Silver Blue Tailored Fur Coat",
     categoryKey: "jacket-coat",
@@ -290,13 +278,38 @@ window.HWANG_GEUM_LOOKBOOK = [
     storeUrl: "https://smartstore.naver.com/goldfur_kr/category/d7adb89b9e1742a58cf32afdde4a6591?cp=1",
     description: "청명한 겨울 하늘을 연상시키는 은은한 실버블루 컬러웨이. 테일러드 카라와 히든 자석 클로저로 간결함을 극대화했습니다."
   },
-
+  {
+    id: "look-22",
+    lookNumber: "LOOK 22",
+    titleKo: "노아 클래식 크롭 밍크 자켓",
+    titleEn: "Noir Classic Cropped Mink Jacket",
+    categoryKey: "jacket-coat",
+    categoryLabel: "Coat & Jacket",
+    peltGrade: "North American Blackglama® (Full Pelt)",
+    color: "Deep Black Noir",
+    image: "assets/images/lookbook/lookbook_47.jpg",
+    storeUrl: "https://smartstore.naver.com/goldfur_kr/category/d7adb89b9e1742a58cf32afdde4a6591?cp=1",
+    description: "단정하고 모던한 클래식 칼라와 경쾌한 크롭 기장감의 완벽한 조화. 일상적인 데일리 룩부터 드레시한 착장까지 감각적인 실루엣을 완성합니다."
+  },
+  {
+    id: "look-23",
+    lookNumber: "LOOK 23",
+    titleKo: "스노우 화이트 클래식 퍼 자켓",
+    titleEn: "Snow White Classic Fur Jacket",
+    categoryKey: "jacket-coat",
+    categoryLabel: "Coat & Jacket",
+    peltGrade: "Pure White Danish Mink (Full Pelt)",
+    color: "Pure Snow White",
+    image: "assets/images/lookbook/lookbook_61.jpg",
+    storeUrl: "https://smartstore.naver.com/goldfur_kr/category/d7adb89b9e1742a58cf32afdde4a6591?cp=1",
+    description: "티 없이 맑은 순백의 화이트 밍크 풀펠트로 완성한 클래식 카라 자켓. 단정하고 격식 있는 실루엣 위에 눈부신 광택과 화사함을 담아냈습니다."
+  },
   // ==========================================
   // VEST & HOOD
   // ==========================================
   {
-    id: "look-23",
-    lookNumber: "LOOK 23",
+    id: "look-24",
+    lookNumber: "LOOK 24",
     titleKo: "라벤더 미스트 후드 통밍크 베스트",
     titleEn: "Lavender Mist Hooded Mink Vest",
     categoryKey: "vest-hood",
@@ -308,8 +321,8 @@ window.HWANG_GEUM_LOOKBOOK = [
     description: "독보적인 분위기를 연출하는 라벤더 파스텔 톤과 넉넉한 후드 실루엣. 코트 안에 이너로 매치하거나 단독 아우터로도 완벽한 럭셔리 베스트입니다."
   },
   {
-    id: "look-24",
-    lookNumber: "LOOK 24",
+    id: "look-25",
+    lookNumber: "LOOK 25",
     titleKo: "라벤더 후드 베스트 아틀리에 프로필",
     titleEn: "Lavender Hooded Vest Atelier Profile",
     categoryKey: "vest-hood",
@@ -321,8 +334,8 @@ window.HWANG_GEUM_LOOKBOOK = [
     description: "옆선과 뒷모습까지 빈틈없는 대칭 패턴과 모피 결 맞춤. 부드러운 곡선형 암홀 라인이 다양한 이너웨어와의 완벽한 핏을 보장합니다."
   },
   {
-    id: "look-25",
-    lookNumber: "LOOK 25",
+    id: "look-26",
+    lookNumber: "LOOK 26",
     titleKo: "실버 애쉬 스탠카라 밍크 베스트",
     titleEn: "Silver Ash Stand Collar Mink Vest",
     categoryKey: "vest-hood",
@@ -334,8 +347,8 @@ window.HWANG_GEUM_LOOKBOOK = [
     description: "정갈한 스탠드 카라와 군더더기 없는 슬리브리스 라인. 실내외 어디서나 가볍고 편안하게 체온을 유지해 주는 실용적인 아틀리에 마스터피스입니다."
   },
   {
-    id: "look-26",
-    lookNumber: "LOOK 26",
+    id: "look-27",
+    lookNumber: "LOOK 27",
     titleKo: "토프 케이프렛 반소매 밍크 베스트",
     titleEn: "Taupe Capelet Short-Sleeve Mink Vest",
     categoryKey: "vest-hood",
@@ -347,8 +360,8 @@ window.HWANG_GEUM_LOOKBOOK = [
     description: "어깨를 부드럽게 감싸는 귀여운 케이프렛 반소매 디자인과 포켓 디테일. 포멀한 정장 팬츠나 데님과 함께 트렌디하게 연출할 수 있습니다."
   },
   {
-    id: "look-27",
-    lookNumber: "LOOK 27",
+    id: "look-28",
+    lookNumber: "LOOK 28",
     titleKo: "투톤 스탠카라 통밍크 베스트",
     titleEn: "Two-Tone Stand Collar Mink Vest",
     categoryKey: "vest-hood",
@@ -360,8 +373,8 @@ window.HWANG_GEUM_LOOKBOOK = [
     description: "상하 또는 안팎의 미묘한 톤온톤 배색을 통해 입체감을 더한 스탠카라 베스트. 35년 장인의 정밀 접합 기술로 이음새가 전혀 만져지지 않습니다."
   },
   {
-    id: "look-28",
-    lookNumber: "LOOK 28",
+    id: "look-29",
+    lookNumber: "LOOK 29",
     titleKo: "리버시블 나파 가죽 후드 무스탕 베스트",
     titleEn: "Reversible Nappa Shearling Hood Vest",
     categoryKey: "vest-hood",
@@ -373,8 +386,8 @@ window.HWANG_GEUM_LOOKBOOK = [
     description: "앞면은 매트한 고급 나파 천연 양가죽, 뒷면은 부드러운 양털 시어링으로 양면 착용이 가능한 리버시블 베스트입니다. 실용적인 지퍼 포켓과 지퍼 클로징을 갖췄습니다."
   },
   {
-    id: "look-29",
-    lookNumber: "LOOK 29",
+    id: "look-30",
+    lookNumber: "LOOK 30",
     titleKo: "듀얼 텍스처 천연 무스탕 베스트",
     titleEn: "Dual Texture Natural Shearling Vest",
     categoryKey: "vest-hood",
@@ -386,8 +399,8 @@ window.HWANG_GEUM_LOOKBOOK = [
     description: "가벼운 착용감의 최고급 메리노 무스탕 원피를 사용해 부피감은 줄이고 보온성은 극대화했습니다. 35년 가죽 특수 봉제 기술의 정수를 보여줍니다."
   },
   {
-    id: "look-30",
-    lookNumber: "LOOK 30",
+    id: "look-31",
+    lookNumber: "LOOK 31",
     titleKo: "컬리 울 시어링 후드 베스트",
     titleEn: "Curly Wool Shearling Hooded Vest",
     categoryKey: "vest-hood",
@@ -398,13 +411,12 @@ window.HWANG_GEUM_LOOKBOOK = [
     storeUrl: "https://smartstore.naver.com/goldfur_kr/products/12611622393",
     description: "천연 양털의 포근한 곱슬거림(Curly)을 그대로 살려 캐주얼하면서도 압도적인 따뜻함을 전하는 후드 베스트. 피부에 닿는 촉감이 극도로 부드럽습니다."
   },
-
   // ==========================================
   // MUFFLER & ACC
   // ==========================================
   {
-    id: "look-31",
-    lookNumber: "LOOK 31",
+    id: "look-32",
+    lookNumber: "LOOK 32",
     titleKo: "북미 블랙그라마 크로스 통밍크 머플러",
     titleEn: "North American Blackglama® Cross Muffler",
     categoryKey: "muffler-acc",
@@ -416,8 +428,8 @@ window.HWANG_GEUM_LOOKBOOK = [
     description: "단모의 밀도가 가장 빽빽한 북미 블랙그라마 원피로 제작된 시그니처 크로스 머플러. 간편한 홀 삽입형 디자인으로 목선을 정갈하고 포근하게 감싸줍니다."
   },
   {
-    id: "look-32",
-    lookNumber: "LOOK 32",
+    id: "look-33",
+    lookNumber: "LOOK 33",
     titleKo: "파스텔 블라썸 투톤 크로스 밍크 머플러",
     titleEn: "Pastel Blossom Two-Tone Cross Muffler",
     categoryKey: "muffler-acc",
@@ -429,8 +441,8 @@ window.HWANG_GEUM_LOOKBOOK = [
     description: "로맨틱한 파스텔 핑크와 순백의 화이트가 조화롭게 어우러진 투톤 머플러. 겨울철 코트 룩에 사랑스러운 생기와 따스함을 더해줍니다."
   },
   {
-    id: "look-33",
-    lookNumber: "LOOK 33",
+    id: "look-34",
+    lookNumber: "LOOK 34",
     titleKo: "골든 팔로미노 크로스 통밍크 머플러",
     titleEn: "Golden Palomino Cross Mink Muffler",
     categoryKey: "muffler-acc",
@@ -442,8 +454,8 @@ window.HWANG_GEUM_LOOKBOOK = [
     description: "자연이 빚어낸 따뜻한 꿀빛 골드 톤. 블랙이나 카멜, 브라운 계열 아우터에 포인트로 완벽한 고급스러움을 선사합니다."
   },
   {
-    id: "look-34",
-    lookNumber: "LOOK 34",
+    id: "look-35",
+    lookNumber: "LOOK 35",
     titleKo: "포레스트 세이지 크로스 통밍크 머플러",
     titleEn: "Forest Sage Cross Mink Muffler",
     categoryKey: "muffler-acc",
@@ -455,8 +467,8 @@ window.HWANG_GEUM_LOOKBOOK = [
     description: "차분하고 기품 있는 짙은 딥 세이지 그린 컬러. 흔하지 않은 독창적인 컬러감으로 나만의 세련된 스타일을 완성할 수 있습니다."
   },
   {
-    id: "look-35",
-    lookNumber: "LOOK 35",
+    id: "look-36",
+    lookNumber: "LOOK 36",
     titleKo: "사파이어 실버그레이 크로스 밍크 머플러",
     titleEn: "Sapphire Silver Gray Cross Muffler",
     categoryKey: "muffler-acc",
@@ -468,8 +480,8 @@ window.HWANG_GEUM_LOOKBOOK = [
     description: "천연 사파이어 밍크의 맑고 우아한 실버그레이 톤. 어떤 옷차림에도 자연스럽게 녹아드는 황금모피의 베스트셀러 머플러입니다."
   },
   {
-    id: "look-36",
-    lookNumber: "LOOK 36",
+    id: "look-37",
+    lookNumber: "LOOK 37",
     titleKo: "딥 마호가니 크로스 통밍크 머플러",
     titleEn: "Deep Mahogany Cross Mink Muffler",
     categoryKey: "muffler-acc",
@@ -481,8 +493,8 @@ window.HWANG_GEUM_LOOKBOOK = [
     description: "은은한 붉은빛이 감도는 짙은 마호가니 브라운 톤. 35년 부부 장인이 직접 수작업으로 안감 라이닝을 손바느질하여 뒤틀림 없이 목에 밀착됩니다."
   },
   {
-    id: "look-37",
-    lookNumber: "LOOK 37",
+    id: "look-38",
+    lookNumber: "LOOK 38",
     titleKo: "바이컬러 챠콜 & 펄 밍크 머플러",
     titleEn: "Bicolor Charcoal & Pearl Mink Muffler",
     categoryKey: "muffler-acc",
@@ -494,8 +506,8 @@ window.HWANG_GEUM_LOOKBOOK = [
     description: "모던한 차콜 그레이와 부드러운 펄 톤의 감각적인 블록 배색. 양면과 크로스 착용 방식에 따라 다양한 분위기를 연출할 수 있습니다."
   },
   {
-    id: "look-38",
-    lookNumber: "LOOK 38",
+    id: "look-39",
+    lookNumber: "LOOK 39",
     titleKo: "퓨어 펄 화이트 크로스 밍크 머플러",
     titleEn: "Pure Pearl White Cross Muffler",
     categoryKey: "muffler-acc",
@@ -507,8 +519,8 @@ window.HWANG_GEUM_LOOKBOOK = [
     description: "눈부신 설원의 순수함을 담은 천연 화이트 밍크. 티끌 하나 없이 깨끗한 최상급 원피만을 선별하여 완성했습니다."
   },
   {
-    id: "look-39",
-    lookNumber: "LOOK 39",
+    id: "look-40",
+    lookNumber: "LOOK 40",
     titleKo: "내추럴 데미 밍크 크로스 머플러",
     titleEn: "Natural Demi Mink Cross Muffler",
     categoryKey: "muffler-acc",
@@ -520,8 +532,8 @@ window.HWANG_GEUM_LOOKBOOK = [
     description: "원피 고유의 농담(濃淡)이 살아있는 내추럴 브라운 톤. 은은한 광택과 단단한 내구성으로 데일리 머플러로 가장 사랑받는 아이템입니다."
   },
   {
-    id: "look-40",
-    lookNumber: "LOOK 40",
+    id: "look-41",
+    lookNumber: "LOOK 41",
     titleKo: "웜 샌드 베이지 크로스 머플러",
     titleEn: "Warm Sand Beige Cross Muffler",
     categoryKey: "muffler-acc",
@@ -533,8 +545,8 @@ window.HWANG_GEUM_LOOKBOOK = [
     description: "부드럽고 온화한 샌드 베이지 컬러. 캐시미어 코트나 다운 패딩에 매치해도 가볍고 럭셔리한 포인트를 완성해 줍니다."
   },
   {
-    id: "look-41",
-    lookNumber: "LOOK 41",
+    id: "look-42",
+    lookNumber: "LOOK 42",
     titleKo: "에스프레소 다크 크로스 머플러",
     titleEn: "Espresso Dark Cross Muffler",
     categoryKey: "muffler-acc",
@@ -546,8 +558,8 @@ window.HWANG_GEUM_LOOKBOOK = [
     description: "차분하면서도 깊은 커피빛 에스프레소 브라운. 어떤 코트와도 무난하게 매치할 수 있는 클래식 아이템입니다."
   },
   {
-    id: "look-42",
-    lookNumber: "LOOK 42",
+    id: "look-43",
+    lookNumber: "LOOK 43",
     titleKo: "노아 클래식 크로스 밍크 머플러",
     titleEn: "Noir Classic Cross Mink Muffler",
     categoryKey: "muffler-acc",
@@ -559,8 +571,8 @@ window.HWANG_GEUM_LOOKBOOK = [
     description: "언제나 정답인 정통 블랙 크로스 머플러. 털 빠짐 방지 특수 마감으로 이너웨어에 털 묻어남을 최소화했습니다."
   },
   {
-    id: "look-43",
-    lookNumber: "LOOK 43",
+    id: "look-44",
+    lookNumber: "LOOK 44",
     titleKo: "통밍크 돔 버킷햇 아틀리에 모자",
     titleEn: "Full Pelt Mink Dome Bucket Hat",
     categoryKey: "muffler-acc",
@@ -570,5 +582,213 @@ window.HWANG_GEUM_LOOKBOOK = [
     image: "assets/images/lookbook/lookbook_43.png",
     storeUrl: "https://smartstore.naver.com/goldfur_kr/products/12612225559",
     description: "35년 장인의 성형 기법으로 머리 라인을 감싸는 모던한 실루엣의 통밍크 버킷햇. 뛰어난 방한력과 세련된 패션 감각을 동시에 선사합니다."
+  },
+  {
+    id: "look-45",
+    lookNumber: "LOOK 45",
+    titleKo: "사파이어 그레이 크로스 밍크 머플러",
+    titleEn: "Sapphire Grey Cross Mink Muffler",
+    categoryKey: "muffler-acc",
+    categoryLabel: "Muffler & Acc",
+    peltGrade: "Natural Sapphire Mink (Full Pelt)",
+    color: "Sapphire Mist Grey",
+    image: "assets/images/lookbook/lookbook_46.jpg",
+    storeUrl: "https://smartstore.naver.com/goldfur_kr/category/d7adb89b9e1742a58cf32afdde4a6591?cp=1",
+    description: "북유럽 천연 사파이어 밍크의 은은한 쿨 그레이 톤이 돋보이는 크로스 머플러. 단모의 빽빽한 밀도와 부드러운 감촉이 목선을 포근하게 감싸줍니다."
+  },
+  {
+    id: "look-46",
+    lookNumber: "LOOK 46",
+    titleKo: "실버 폭스 크로스 퍼 머플러",
+    titleEn: "Silver Fox Cross Fur Muffler",
+    categoryKey: "muffler-acc",
+    categoryLabel: "Muffler & Acc",
+    peltGrade: "SAGA Royal Silver Fox",
+    color: "Silver Frost Frosting",
+    image: "assets/images/lookbook/lookbook_48.jpg",
+    storeUrl: "https://smartstore.naver.com/goldfur_kr/category/d7adb89b9e1742a58cf32afdde4a6591?cp=1",
+    description: "은빛으로 빛나는 풍성한 장모와 짙은 언더퍼가 드라마틱한 볼륨감을 선사하는 실버 폭스 머플러. 단 하나의 아이템으로 룩 전체에 압도적인 럭셔리를 더합니다."
+  },
+  {
+    id: "look-47",
+    lookNumber: "LOOK 47",
+    titleKo: "섀도우 폭스 크로스 머플러",
+    titleEn: "Shadow Fox Cross Muffler",
+    categoryKey: "muffler-acc",
+    categoryLabel: "Muffler & Acc",
+    peltGrade: "Premium Shadow Fox Fur",
+    color: "Charcoal Silver Shadow",
+    image: "assets/images/lookbook/lookbook_49.jpg",
+    storeUrl: "https://smartstore.naver.com/goldfur_kr/category/d7adb89b9e1742a58cf32afdde4a6591?cp=1",
+    description: "깊이감 있는 차콜 섀도우 톤과 입체적인 퍼 결감이 어우러져 얼굴선을 화사하고 작아 보이게 연출해 주는 풍성한 폭스 머플러입니다."
+  },
+  {
+    id: "look-48",
+    lookNumber: "LOOK 48",
+    titleKo: "카멜 & 에스프레소 바이컬러 밍크 머플러",
+    titleEn: "Camel & Espresso Bicolor Mink Muffler",
+    categoryKey: "muffler-acc",
+    categoryLabel: "Muffler & Acc",
+    peltGrade: "Natural Demi-Buff & Dark Mink",
+    color: "Warm Camel & Deep Espresso",
+    image: "assets/images/lookbook/lookbook_50.jpg",
+    storeUrl: "https://smartstore.naver.com/goldfur_kr/category/d7adb89b9e1742a58cf32afdde4a6591?cp=1",
+    description: "부드러운 카멜 베이지와 짙은 에스프레소 브라운의 세련된 투톤 블록. 모던하면서도 유니크한 배색으로 코트 깃 사이에 감각적인 포인트를 줍니다."
+  },
+  {
+    id: "look-49",
+    lookNumber: "LOOK 49",
+    titleKo: "파스텔 스카이 & 퓨어 화이트 바이컬러 밍크 머플러",
+    titleEn: "Pastel Sky & Pure White Bicolor Mink Muffler",
+    categoryKey: "muffler-acc",
+    categoryLabel: "Muffler & Acc",
+    peltGrade: "Natural Pastel Blue & Danish White Mink",
+    color: "Pastel Sky & Snow White",
+    image: "assets/images/lookbook/lookbook_51.jpg",
+    storeUrl: "https://smartstore.naver.com/goldfur_kr/category/d7adb89b9e1742a58cf32afdde4a6591?cp=1",
+    description: "청아한 파스텔 하늘빛과 눈부신 설원의 순백이 만난 바이컬러 밍크 머플러. 겨울철 칙칙해지기 쉬운 룩에 화사하고 맑은 생기를 불어넣습니다."
+  },
+  {
+    id: "look-50",
+    lookNumber: "LOOK 50",
+    titleKo: "사파이어 미스트 크로스 밍크 머플러",
+    titleEn: "Sapphire Mist Cross Mink Muffler",
+    categoryKey: "muffler-acc",
+    categoryLabel: "Muffler & Acc",
+    peltGrade: "Natural Sapphire Female Mink (Full Pelt)",
+    color: "Pale Sapphire Mist",
+    image: "assets/images/lookbook/lookbook_52.jpg",
+    storeUrl: "https://smartstore.naver.com/goldfur_kr/category/d7adb89b9e1742a58cf32afdde4a6591?cp=1",
+    description: "안개 낀 듯 은은하고 맑은 라이트 사파이어 컬러. 최고 등급 암컷 밍크 원피만을 엄선하여 깃털처럼 가볍고 피부 자극 없는 극상의 부드러움을 선사합니다."
+  },
+  {
+    id: "look-51",
+    lookNumber: "LOOK 51",
+    titleKo: "로열 마호가니 크로스 밍크 머플러",
+    titleEn: "Royal Mahogany Cross Mink Muffler",
+    categoryKey: "muffler-acc",
+    categoryLabel: "Muffler & Acc",
+    peltGrade: "SAGA Royal Mahogany Mink",
+    color: "Deep Mahogany Brown",
+    image: "assets/images/lookbook/lookbook_53.jpg",
+    storeUrl: "https://smartstore.naver.com/goldfur_kr/category/d7adb89b9e1742a58cf32afdde4a6591?cp=1",
+    description: "깊고 중후한 마호가니 브라운 컬러에 감도는 자연스러운 윤기. 어떤 아우터와도 품격 있게 어우러지는 영원한 클래식 베스트셀러입니다."
+  },
+  {
+    id: "look-52",
+    lookNumber: "LOOK 52",
+    titleKo: "다크 에스프레소 크로스 밍크 머플러",
+    titleEn: "Dark Espresso Cross Mink Muffler",
+    categoryKey: "muffler-acc",
+    categoryLabel: "Muffler & Acc",
+    peltGrade: "Full Pelt North American Mink",
+    color: "Rich Dark Espresso",
+    image: "assets/images/lookbook/lookbook_54.jpg",
+    storeUrl: "https://smartstore.naver.com/goldfur_kr/category/d7adb89b9e1742a58cf32afdde4a6591?cp=1",
+    description: "블랙에 가까운 깊고 짙은 에스프레소 컬러가 연출하는 세련된 무드. 견고한 핸드메이드 밴딩으로 흐트러짐 없이 정돈된 실루엣을 유지합니다."
+  },
+  {
+    id: "look-53",
+    lookNumber: "LOOK 53",
+    titleKo: "토프 브라운 크로스 밍크 머플러",
+    titleEn: "Taupe Brown Cross Mink Muffler",
+    categoryKey: "muffler-acc",
+    categoryLabel: "Muffler & Acc",
+    peltGrade: "Natural Demi-Buff Female Mink",
+    color: "Muted Taupe Brown",
+    image: "assets/images/lookbook/lookbook_55.jpg",
+    storeUrl: "https://smartstore.naver.com/goldfur_kr/category/d7adb89b9e1742a58cf32afdde4a6591?cp=1",
+    description: "회갈색의 부드럽고 차분한 뉴트럴 톤. 오피스 룩부터 캐주얼 룩까지 폭넓게 활용할 수 있는 데일리 럭셔리 에센셜 피스입니다."
+  },
+  {
+    id: "look-54",
+    lookNumber: "LOOK 54",
+    titleKo: "클래식 마호가니 롱 밍크 머플러",
+    titleEn: "Classic Mahogany Long Mink Muffler",
+    categoryKey: "muffler-acc",
+    categoryLabel: "Muffler & Acc",
+    peltGrade: "North American Mink (Full Pelt)",
+    color: "Classic Mahogany",
+    image: "assets/images/lookbook/lookbook_56.jpg",
+    storeUrl: "https://smartstore.naver.com/goldfur_kr/category/d7adb89b9e1742a58cf32afdde4a6591?cp=1",
+    description: "풍성하고 유려한 드레이프성이 돋보이는 풀렝스 실루엣. 모피 장인의 정교한 판장 기술로 원피 고유의 탄력과 윤기를 그대로 보존했습니다."
+  },
+  {
+    id: "look-55",
+    lookNumber: "LOOK 55",
+    titleKo: "데미버프 브론즈 크로스 밍크 머플러",
+    titleEn: "Demi-Buff Bronze Cross Mink Muffler",
+    categoryKey: "muffler-acc",
+    categoryLabel: "Muffler & Acc",
+    peltGrade: "Natural Demi-Buff Mink (Full Pelt)",
+    color: "Warm Bronze Demi",
+    image: "assets/images/lookbook/lookbook_57.jpg",
+    storeUrl: "https://smartstore.naver.com/goldfur_kr/category/d7adb89b9e1742a58cf32afdde4a6591?cp=1",
+    description: "황금빛 브론즈 언더톤이 감도는 내추럴 데미버프 밍크. 조명과 각도에 따라 고급스럽게 반짝이는 모질이 시선을 사로잡습니다."
+  },
+  {
+    id: "look-56",
+    lookNumber: "LOOK 56",
+    titleKo: "데미버프 앵글드 밍크 머플러",
+    titleEn: "Demi-Buff Angled Mink Muffler",
+    categoryKey: "muffler-acc",
+    categoryLabel: "Muffler & Acc",
+    peltGrade: "Natural Demi-Buff Female Mink",
+    color: "Chestnut Bronze",
+    image: "assets/images/lookbook/lookbook_58.jpg",
+    storeUrl: "https://smartstore.naver.com/goldfur_kr/category/d7adb89b9e1742a58cf32afdde4a6591?cp=1",
+    description: "사선으로 자연스럽게 교차되는 안정적인 착용감. 두터운 패딩이나 코트 카라 속에도 들뜸 없이 편안하게 안착됩니다."
+  },
+  {
+    id: "look-57",
+    lookNumber: "LOOK 57",
+    titleKo: "내추럴 데미 콤팩트 크로스 머플러",
+    titleEn: "Natural Demi Compact Cross Muffler",
+    categoryKey: "muffler-acc",
+    categoryLabel: "Muffler & Acc",
+    peltGrade: "Natural Demi-Buff Mink (Full Pelt)",
+    color: "Natural Autumn Demi",
+    image: "assets/images/lookbook/lookbook_59.jpg",
+    storeUrl: "https://smartstore.naver.com/goldfur_kr/category/d7adb89b9e1742a58cf32afdde4a6591?cp=1",
+    description: "가을 단풍처럼 그윽한 브라운 톤의 콤팩트 크로스 머플러. 가방 속에 가볍게 휴대하다가 필요할 때 간편하게 둘러 체온을 지켜줍니다."
+  },
+  {
+    id: "look-58",
+    lookNumber: "LOOK 58",
+    titleKo: "다크 브라운 클래식 크로스 머플러",
+    titleEn: "Dark Brown Classic Cross Muffler",
+    categoryKey: "muffler-acc",
+    categoryLabel: "Muffler & Acc",
+    peltGrade: "Full Pelt North American Mink",
+    color: "Rich Dark Brown",
+    image: "assets/images/lookbook/lookbook_60.jpg",
+    storeUrl: "https://smartstore.naver.com/goldfur_kr/category/d7adb89b9e1742a58cf32afdde4a6591?cp=1",
+    description: "진하고 깊은 다크 브라운 원피로 완성한 단정한 크로스 머플러. 35년 노하우의 특수 슬릿 가공으로 착용 중 흘러내림이 전혀 없습니다."
+  },
+  {
+    id: "look-59",
+    lookNumber: "LOOK 59",
+    titleKo: "머스터드 옐로우 & 다크 브라운 바이컬러 밍크 머플러",
+    titleEn: "Mustard Yellow & Dark Brown Bicolor Mink Muffler",
+    categoryKey: "muffler-acc",
+    categoryLabel: "Muffler & Acc",
+    peltGrade: "Custom Dyed Natural Mink (Full Pelt)",
+    color: "Mustard Yellow & Espresso",
+    image: "assets/images/lookbook/lookbook_62.jpg",
+    storeUrl: "https://smartstore.naver.com/goldfur_kr/category/d7adb89b9e1742a58cf32afdde4a6591?cp=1",
+    description: "생동감 넘치는 머스터드 옐로우와 깊이 있는 다크 브라운의 드라마틱한 배색. 룩에 활력과 위트를 더해주는 유니크한 디자이너스 에디션입니다."
+  },
+  {
+    id: "look-60",
+    lookNumber: "LOOK 60",
+    titleKo: "웜 크림 베이지 크로스 밍크 머플러",
+    titleEn: "Warm Cream Beige Cross Mink Muffler",
+    categoryKey: "muffler-acc",
+    categoryLabel: "Muffler & Acc",
+    peltGrade: "Natural Pastel Mink (Full Pelt)",
+    color: "Warm Cream Beige",
+    image: "assets/images/lookbook/lookbook_63.jpg",
+    storeUrl: "https://smartstore.naver.com/goldfur_kr/category/d7adb89b9e1742a58cf32afdde4a6591?cp=1",
+    description: "바닐라 크림처럼 부드럽고 따스한 베이지 컬러감. 어떤 피부 톤에도 자연스럽게 스며들며 우아하고 온화한 인상을 연출해 줍니다."
   }
 ];
