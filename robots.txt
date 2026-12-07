@@ -1,5 +1,4 @@
-﻿User-agent: *
+User-agent: *
 Allow: /
 
-Sitemap: https://goldfur.co.kr/sitemap.xml
-
+Sitemap: https://www.goldfur.co.kr/sitemap.xml

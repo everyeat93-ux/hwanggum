@@ -66,7 +66,7 @@ function goToSlide(index) {
 }
 
 /* ==========================================================================
-   HWANG GUM HERITAGE LOOKBOOK (Pure Visual Editorial Gallery)
+   HWANG GEUM HERITAGE LOOKBOOK (Pure Visual Editorial Gallery)
    ========================================================================== */
 let activeCategory = 'all';
 let visibleLookCount = 12; // Start with 12 looks
@@ -126,7 +126,7 @@ function renderLookbook(looks, category) {
   grid.innerHTML = displayed.map((look, index) => {
     return `
       <div class="lookbook-item" onclick="openLightbox(${index})">
-        <img src="${look.image}" alt="HWANG GUM HERITAGE LOOK" loading="lazy">
+        <img src="${look.image}" alt="${escapeHtml(look.titleKo || '황금모피 HWANG GEUM 룩북')}" loading="lazy">
       </div>
     `;
   }).join('');
@@ -164,7 +164,7 @@ function updateLightboxContent() {
 
   if (img) {
     img.src = look.image;
-    img.alt = look.titleKo || 'HWANG GUM HERITAGE LOOK';
+    img.alt = look.titleKo || '황금모피 HWANG GEUM 룩북';
   }
   if (counter) {
     const cur = String(currentLightboxIndex + 1).padStart(2, '0');
@@ -304,10 +304,14 @@ function updateCraftDisplay(stepNum) {
 /* ==========================================================================
    Modals & Reservations
    ========================================================================== */
+const FORMSUBMIT_AJAX_URL = 'https://formsubmit.co/ajax/f57560ab2a0dd6457c90f105335aa71e';
+
 function openReservationModal() {
   const modal = document.getElementById('reservationModal');
   if (modal) {
     modal.classList.add('active');
+    const contentBox = modal.querySelector('.modal-content-box');
+    if (contentBox) contentBox.scrollTop = 0;
     document.body.style.overflow = 'hidden';
   }
 }
@@ -341,8 +345,70 @@ document.addEventListener('keydown', (e) => {
   }
 });
 
+async function dispatchReservation(record, subjectText, sourceLabel) {
+  const emailPayload = {
+    _subject: subjectText,
+    _template: 'table',
+    _captcha: 'false',
+    고객성함: record.name,
+    연락처: record.phone,
+    방문희망일자: record.date,
+    방문희망시간: record.time,
+    관심품목_방문목적: record.category,
+    추가요청사항: record.memo || '(없음)',
+    접수경로: sourceLabel
+  };
 
-function handleReservationSubmit(event) {
+  // 1. Send email via FormSubmit AJAX (JSON)
+  const emailTask = fetch(FORMSUBMIT_AJAX_URL, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'Accept': 'application/json'
+    },
+    body: JSON.stringify(emailPayload)
+  }).then(async (response) => {
+    const data = await response.json().catch(() => ({}));
+    const ok = response.ok && (data.success === true || data.success === 'true');
+    if (!ok) {
+      console.warn('FormSubmit response:', response.status, data);
+    }
+    return { ok, data };
+  });
+
+  // 2. Send instant free phone push notification via Vercel Serverless Function (/api/notify)
+  const pushTask = fetch('/api/notify', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'Accept': 'application/json'
+    },
+    body: JSON.stringify({
+      name: record.name,
+      phone: record.phone,
+      date: record.date,
+      time: record.time,
+      category: record.category,
+      memo: record.memo,
+      source: sourceLabel
+    })
+  }).then(async (response) => {
+    const data = await response.json().catch(() => ({}));
+    return { ok: response.ok && Boolean(data.ok), data };
+  });
+
+  const [emailResult, pushResult] = await Promise.allSettled([emailTask, pushTask]);
+  const emailOk = emailResult.status === 'fulfilled' && emailResult.value.ok;
+  const pushSent =
+    pushResult.status === 'fulfilled' &&
+    pushResult.value.ok &&
+    Array.isArray(pushResult.value.data?.sent) &&
+    pushResult.value.data.sent.length > 0;
+
+  return { emailOk, pushSent };
+}
+
+async function handleReservationSubmit(event) {
   event.preventDefault();
   const form = document.getElementById('bookingForm');
   const btn = document.getElementById('btnSubmitBooking');
@@ -372,43 +438,39 @@ function handleReservationSubmit(event) {
     console.error('Storage error:', e);
   }
 
-  // 2. Send via FormSubmit to goldfur_kr@naver.com
+  // 2. Send via FormSubmit + Free Phone Push Notification
   const originalText = btn ? btn.textContent : '공장 방문 예약 신청하기';
   if (btn) {
     btn.disabled = true;
-    btn.textContent = '신청서 전송 중...';
+    btn.textContent = '예약 신청 전송 중...';
   }
 
-  const formData = new FormData(form);
+  try {
+    const { emailOk, pushSent } = await dispatchReservation(
+      bookingRecord,
+      `[황금모피] 공장 방문 예약 - ${name}님 (${date} ${time})`,
+      '홈페이지 공장방문 섹션'
+    );
 
-  fetch('https://formsubmit.co/ajax/goldfur_kr@naver.com', {
-    method: 'POST',
-    body: formData,
-    headers: {
-      'Accept': 'application/json'
+    if (emailOk || pushSent) {
+      showToast(`✦ [예약 완료] ${name} 고객님 (${date} ${time}) 공장 방문 신청이 정상 접수되었습니다!`);
+      form.reset();
+      setDefaultBookingDates();
+    } else {
+      showToast(`✦ [접수 안내] 온라인 전송이 지연되고 있습니다. 빠른 확정을 위해 0507-1316-9812로 연락 부탁드립니다.`);
     }
-  })
-  .then(response => response.json())
-  .then(data => {
-    showToast(`✦ [예약 완료] ${name} 고객님 (${date} ${time}) 공장 방문 신청이 정상 접수되었습니다!`);
-    form.reset();
-    setDefaultBookingDates();
-  })
-  .catch(error => {
-    console.warn('FormSubmit notice:', error);
-    showToast(`✦ [예약 접수] ${name} 고객님 (${date} ${time}) 예약 신청이 정상 등록되었습니다! (0507-1316-9812 확인)`);
-    form.reset();
-    setDefaultBookingDates();
-  })
-  .finally(() => {
+  } catch (error) {
+    console.warn('Reservation submit error:', error);
+    showToast(`✦ [접수 안내] 일시적 오류가 발생했습니다. 0507-1316-9812로 전화 주시면 즉시 예약 도와드리겠습니다.`);
+  } finally {
     if (btn) {
       btn.disabled = false;
       btn.textContent = originalText;
     }
-  });
+  }
 }
 
-function handleModalReservationSubmit(event) {
+async function handleModalReservationSubmit(event) {
   event.preventDefault();
   const form = document.getElementById('modalBookingForm');
   const btn = document.getElementById('btnSubmitModalBooking');
@@ -439,35 +501,34 @@ function handleModalReservationSubmit(event) {
   const originalText = btn ? btn.textContent : '공장 방문 예약 완료하기';
   if (btn) {
     btn.disabled = true;
-    btn.textContent = '전송 중...';
+    btn.textContent = '예약 신청 전송 중...';
   }
 
-  const formData = new FormData(form);
+  try {
+    const { emailOk, pushSent } = await dispatchReservation(
+      bookingRecord,
+      `[황금모피] 공장 방문 예약 (팝업) - ${name}님 (${date} ${time})`,
+      '홈페이지 퀵 예약 팝업'
+    );
 
-  fetch('https://formsubmit.co/ajax/goldfur_kr@naver.com', {
-    method: 'POST',
-    body: formData,
-    headers: {
-      'Accept': 'application/json'
+    closeModal('reservationModal');
+    if (emailOk || pushSent) {
+      showToast(`✦ [예약 완료] ${name} 고객님 (${date} ${time}) 공장 방문 신청이 정상 접수되었습니다!`);
+      form.reset();
+      setDefaultBookingDates();
+    } else {
+      showToast(`✦ [접수 안내] 온라인 전송이 지연되고 있습니다. 빠른 확정을 위해 0507-1316-9812로 연락 부탁드립니다.`);
     }
-  })
-  .then(response => response.json())
-  .then(data => {
+  } catch (error) {
+    console.warn('Modal reservation submit error:', error);
     closeModal('reservationModal');
-    showToast(`✦ [예약 완료] ${name} 고객님 (${date} ${time}) 공장 방문 신청이 정상 접수되었습니다!`);
-    form.reset();
-  })
-  .catch(error => {
-    closeModal('reservationModal');
-    showToast(`✦ [예약 접수] ${name} 고객님 (${date} ${time}) 예약이 정상 접수되었습니다!`);
-    form.reset();
-  })
-  .finally(() => {
+    showToast(`✦ [접수 안내] 일시적 오류가 발생했습니다. 0507-1316-9812로 전화 주시면 즉시 예약 도와드리겠습니다.`);
+  } finally {
     if (btn) {
       btn.disabled = false;
       btn.textContent = originalText;
     }
-  });
+  }
 }
 
 function showToast(message) {

@@ -1,5 +1,5 @@
 // HWANG GEUM (황금모피) - Official Lookbook Data
-// Section: HWANG GUM HERITAGE LOOKBOOK
+// Section: HWANG GEUM HERITAGE LOOKBOOK
 // Total Curated Looks: 60 (Unique editorial visual archive)
 window.HWANG_GEUM_LOOKBOOK = [
   // ==========================================

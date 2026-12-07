@@ -3,7 +3,7 @@
    Visual Direction: Warm Luxury & Minimalism (since 1990)
    ========================================================================== */
 
-@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Pretendard:wght@200;300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Noto+Serif+KR:wght@400;500;600;700&family=Pretendard:wght@200;300;400;500;600;700&display=swap');
 
 :root {
   /* Color Palette */
@@ -27,8 +27,8 @@
   --border-dark: #2C2C2C;
 
   /* Typography */
-  --font-serif: 'Cinzel', 'Cormorant Garamond', serif;
-  --font-cormorant: 'Cormorant Garamond', serif;
+  --font-serif: 'Cinzel', 'Cormorant Garamond', 'Noto Serif KR', serif;
+  --font-cormorant: 'Cormorant Garamond', 'Noto Serif KR', serif;
   --font-sans: 'Pretendard', -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
 
   /* Spacing & Layout */
@@ -383,12 +383,30 @@ img {
 
 .hero-title {
   font-family: var(--font-serif);
-  font-size: clamp(38px, 6vw, 68px);
+  font-size: clamp(28px, 4.1vw, 48px);
   font-weight: 500;
-  line-height: 1.15;
-  letter-spacing: 0.02em;
+  line-height: 1.35;
+  letter-spacing: -0.02em;
   margin-bottom: 24px;
-  text-shadow: 0 2px 20px rgba(0,0,0,0.5);
+  text-shadow: 0 2px 20px rgba(0, 0, 0, 0.55);
+  word-break: keep-all;
+}
+
+.hero-title-brand {
+  color: #FFFFFF;
+  font-weight: 600;
+}
+
+.hero-title-divider {
+  color: var(--accent-gold);
+  font-weight: 300;
+  margin: 0 6px;
+  opacity: 0.85;
+}
+
+.hero-title-sub {
+  color: #F4EFE6;
+  font-weight: 400;
 }
 
 .hero-title span.italic {
@@ -401,10 +419,11 @@ img {
 .hero-desc {
   font-size: 17px;
   font-weight: 300;
-  line-height: 1.8;
-  color: rgba(255, 255, 255, 0.88);
+  line-height: 1.85;
+  color: rgba(255, 255, 255, 0.9);
   margin-bottom: 40px;
   word-break: keep-all;
+  max-width: 660px;
 }
 
 .hero-desc strong {
@@ -692,7 +711,7 @@ img {
 }
 
 /* ==========================================================================
-   HWANG GUM HERITAGE LOOKBOOK
+   HWANG GEUM HERITAGE LOOKBOOK
    ========================================================================== */
 .lookbook-section {
   background-color: var(--bg-main);
@@ -1485,6 +1504,7 @@ img {
   max-width: 960px;
   max-height: 90vh;
   overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
   border-radius: 4px;
   box-shadow: var(--shadow-lg);
   position: relative;
@@ -1496,16 +1516,20 @@ img {
   transform: translateY(0);
 }
 
+.modal-reservation-body {
+  padding: 40px 32px;
+}
+
 .modal-close-btn {
   position: absolute;
-  top: 20px;
-  right: 20px;
-  width: 40px;
-  height: 40px;
+  top: 16px;
+  right: 16px;
+  width: 38px;
+  height: 38px;
   border-radius: 50%;
   background-color: #F0EDE8;
   color: #121212;
-  font-size: 20px;
+  font-size: 18px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1952,14 +1976,14 @@ img {
     letter-spacing: 0.12em;
   }
   .hero-title {
-    font-size: clamp(26px, 7.5vw, 34px);
-    line-height: 1.22;
-    margin-bottom: 14px;
+    font-size: clamp(22px, 6.2vw, 30px);
+    line-height: 1.4;
+    margin-bottom: 16px;
     word-break: keep-all;
   }
   .hero-desc {
     font-size: 14px;
-    line-height: 1.68;
+    line-height: 1.72;
     margin-bottom: 24px;
     word-break: keep-all;
   }
@@ -2282,6 +2306,23 @@ img {
   .btn-submit-booking {
     padding: 14px;
     font-size: 14px;
+  }
+  .modal-backdrop {
+    padding: 12px;
+    align-items: center;
+  }
+  .modal-content-box {
+    max-height: 86vh;
+  }
+  .modal-reservation-body {
+    padding: 26px 18px 22px;
+  }
+  .modal-close-btn {
+    top: 12px;
+    right: 12px;
+    width: 34px;
+    height: 34px;
+    font-size: 16px;
   }
 
   /* Pure Visual Lookbook & Lightbox Mobile */
