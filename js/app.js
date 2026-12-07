@@ -346,64 +346,72 @@ document.addEventListener('keydown', (e) => {
 });
 
 async function dispatchReservation(record, subjectText, sourceLabel) {
-  const emailPayload = {
-    _subject: subjectText,
-    _template: 'table',
-    _captcha: 'false',
-    고객성함: record.name,
-    연락처: record.phone,
-    방문희망일자: record.date,
-    방문희망시간: record.time,
-    관심품목_방문목적: record.category,
-    추가요청사항: record.memo || '(없음)',
-    접수경로: sourceLabel
-  };
+  // 1. Primary: Vercel Serverless Function (/api/notify)
+  // Handles free phone push (ntfy/Telegram/Discord) AND direct Naver Mail SMTP email
+  let apiData = { ok: false, emailSent: false, sent: [] };
+  try {
+    const apiResp = await fetch('/api/notify', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Accept': 'application/json'
+      },
+      body: JSON.stringify({
+        name: record.name,
+        phone: record.phone,
+        date: record.date,
+        time: record.time,
+        category: record.category,
+        memo: record.memo,
+        source: sourceLabel
+      })
+    });
+    apiData = await apiResp.json().catch(() => ({ ok: false, emailSent: false, sent: [] }));
+  } catch (err) {
+    console.warn('Notify API notice:', err);
+  }
 
-  // 1. Send email via FormSubmit AJAX (JSON)
-  const emailTask = fetch(FORMSUBMIT_AJAX_URL, {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      'Accept': 'application/json'
-    },
-    body: JSON.stringify(emailPayload)
-  }).then(async (response) => {
-    const data = await response.json().catch(() => ({}));
-    const ok = response.ok && (data.success === true || data.success === 'true');
-    if (!ok) {
-      console.warn('FormSubmit response:', response.status, data);
+  const pushSent = Array.isArray(apiData.sent) && apiData.sent.length > 0;
+  let emailOk = Boolean(apiData.emailSent);
+
+  // 2. Fallback: FormSubmit AJAX only if direct server email is not configured yet
+  if (!emailOk) {
+    const emailPayload = {
+      _subject: subjectText,
+      _template: 'table',
+      _captcha: 'false',
+      고객성함: record.name,
+      연락처: record.phone,
+      방문희망일자: record.date,
+      방문희망시간: record.time,
+      관심품목_방문목적: record.category,
+      추가요청사항: record.memo || '(없음)',
+      접수경로: sourceLabel
+    };
+
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 6000);
+    try {
+      const response = await fetch(FORMSUBMIT_AJAX_URL, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Accept': 'application/json'
+        },
+        body: JSON.stringify(emailPayload),
+        signal: controller.signal
+      });
+      const data = await response.json().catch(() => ({}));
+      emailOk = response.ok && (data.success === true || data.success === 'true');
+      if (!emailOk) {
+        console.warn('FormSubmit fallback response:', response.status, data);
+      }
+    } catch (err) {
+      console.warn('FormSubmit fallback unavailable:', err);
+    } finally {
+      clearTimeout(timer);
     }
-    return { ok, data };
-  });
-
-  // 2. Send instant free phone push notification via Vercel Serverless Function (/api/notify)
-  const pushTask = fetch('/api/notify', {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      'Accept': 'application/json'
-    },
-    body: JSON.stringify({
-      name: record.name,
-      phone: record.phone,
-      date: record.date,
-      time: record.time,
-      category: record.category,
-      memo: record.memo,
-      source: sourceLabel
-    })
-  }).then(async (response) => {
-    const data = await response.json().catch(() => ({}));
-    return { ok: response.ok && Boolean(data.ok), data };
-  });
-
-  const [emailResult, pushResult] = await Promise.allSettled([emailTask, pushTask]);
-  const emailOk = emailResult.status === 'fulfilled' && emailResult.value.ok;
-  const pushSent =
-    pushResult.status === 'fulfilled' &&
-    pushResult.value.ok &&
-    Array.isArray(pushResult.value.data?.sent) &&
-    pushResult.value.data.sent.length > 0;
+  }
 
   return { emailOk, pushSent };
 }

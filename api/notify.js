@@ -1,9 +1,18 @@
-// Vercel Serverless Function: Free Phone Push Notifications for Factory Visit Reservations
-// Supports: ntfy.sh (Recommended, 100% Free), Telegram Bot (Free), Discord Webhook (Free)
-// Configure via Vercel Environment Variables (keeps secrets completely out of public GitHub repo)
+// Vercel Serverless Function: Reservation Email (Naver SMTP / Resend) + Free Phone Push (ntfy / Telegram / Discord)
+// All credentials are read exclusively from Vercel Environment Variables (never exposed in public GitHub repo).
+
+const nodemailer = require('nodemailer');
+
+function escapeHtml(str) {
+  return String(str || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#039;');
+}
 
 module.exports = async function handler(req, res) {
-  // CORS headers for goldfur.co.kr / www.goldfur.co.kr
   res.setHeader('Access-Control-Allow-Origin', '*');
   res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
   res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
@@ -31,12 +40,12 @@ module.exports = async function handler(req, res) {
     }
 
     const cleanTel = phone.replace(/[^0-9+]/g, '');
-    const title = `[황금모피] 공장 방문 예약 - ${name}님`;
+    const title = `[황금모피] 공장 방문 예약 - ${name}님 (${date} ${time})`;
     const lines = [
       `성함: ${name}`,
       `연락처: ${phone}`,
       `방문일시: ${date} (${time})`,
-      `관심품목: ${category || '미선택'}`,
+      `관심품목: ${category || '미선택'}`
     ];
     if (memo) {
       lines.push(`요청사항: ${memo}`);
@@ -44,17 +53,36 @@ module.exports = async function handler(req, res) {
     lines.push(`접수경로: ${source}`);
     const message = lines.join('\n');
 
+    const htmlEmail = `
+      <div style="font-family: 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; max-width: 560px; margin: 0 auto; border: 1px solid #e6dfd5; border-radius: 6px; overflow: hidden;">
+        <div style="background: #141414; color: #f4efe6; padding: 20px 24px;">
+          <div style="font-size: 12px; letter-spacing: 2px; color: #c5a880;">HWANG GEUM · 동대문 수제 모피 아틀리에</div>
+          <h2 style="margin: 8px 0 0; font-size: 18px; font-weight: 600;">공장 방문 피팅 예약이 접수되었습니다</h2>
+        </div>
+        <div style="padding: 24px; background: #ffffff;">
+          <table style="width: 100%; border-collapse: collapse; font-size: 14px;">
+            <tr><td style="padding: 10px 8px; border-bottom: 1px solid #eee; color: #666; width: 110px;">고객 성함</td><td style="padding: 10px 8px; border-bottom: 1px solid #eee; font-weight: 600;">${escapeHtml(name)}</td></tr>
+            <tr><td style="padding: 10px 8px; border-bottom: 1px solid #eee; color: #666;">연락처</td><td style="padding: 10px 8px; border-bottom: 1px solid #eee; font-weight: 600;"><a href="tel:${escapeHtml(cleanTel)}" style="color: #141414;">${escapeHtml(phone)}</a></td></tr>
+            <tr><td style="padding: 10px 8px; border-bottom: 1px solid #eee; color: #666;">방문 희망일시</td><td style="padding: 10px 8px; border-bottom: 1px solid #eee; font-weight: 600; color: #8c6a35;">${escapeHtml(date)} / ${escapeHtml(time)}</td></tr>
+            <tr><td style="padding: 10px 8px; border-bottom: 1px solid #eee; color: #666;">관심 품목</td><td style="padding: 10px 8px; border-bottom: 1px solid #eee;">${escapeHtml(category || '미선택')}</td></tr>
+            <tr><td style="padding: 10px 8px; border-bottom: 1px solid #eee; color: #666;">추가 요청사항</td><td style="padding: 10px 8px; border-bottom: 1px solid #eee;">${escapeHtml(memo || '(없음)')}</td></tr>
+            <tr><td style="padding: 10px 8px; color: #666;">접수 경로</td><td style="padding: 10px 8px; color: #888;">${escapeHtml(source)}</td></tr>
+          </table>
+        </div>
+      </div>
+    `;
+
     const tasks = [];
     const channelNames = [];
 
-    // 1. ntfy.sh Push Notification (100% Free, iOS & Android app, no signup needed)
-    // Set NTFY_TOPIC in Vercel Environment Variables (e.g. goldfur-reserve-secret123)
+    // 1. ntfy.sh Push Notification (100% Free, iOS & Android app)
+    // Vercel Env Var: NTFY_TOPIC (e.g. goldfur-visit-0209)
     const ntfyTopic = (process.env.NTFY_TOPIC || '').trim();
     if (ntfyTopic) {
       const ntfyServer = (process.env.NTFY_SERVER || 'https://ntfy.sh').replace(/\/$/, '');
       const ntfyPayload = {
         topic: ntfyTopic,
-        title,
+        title: `[황금모피] 공장 방문 예약 - ${name}님`,
         message,
         priority: 4,
         tags: ['calendar', 'telephone_receiver']
@@ -85,8 +113,66 @@ module.exports = async function handler(req, res) {
       );
     }
 
-    // 2. Telegram Bot Notification (Optional, 100% Free)
-    // Set TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID in Vercel Environment Variables
+    // 2. Direct Naver Mail SMTP (100% Free, ultra-reliable, zero third-party outage risk)
+    // Vercel Env Vars: NAVER_EMAIL (goldfur_kr@naver.com), NAVER_PASSWORD (password or Naver app password)
+    // Optional: RESERVE_TO_EMAIL (defaults to NAVER_EMAIL)
+    const naverEmail = (process.env.NAVER_EMAIL || '').trim();
+    const naverPassword = (process.env.NAVER_PASSWORD || '').trim();
+    if (naverEmail && naverPassword) {
+      const toEmail = (process.env.RESERVE_TO_EMAIL || naverEmail).trim();
+      const transporter = nodemailer.createTransport({
+        host: 'smtp.naver.com',
+        port: 465,
+        secure: true,
+        auth: {
+          user: naverEmail,
+          pass: naverPassword
+        }
+      });
+
+      channelNames.push('naver_smtp');
+      tasks.push(
+        transporter.sendMail({
+          from: `"황금모피 예약알림" <${naverEmail}>`,
+          to: toEmail,
+          subject: title,
+          text: message,
+          html: htmlEmail
+        }).then(() => 'naver_smtp')
+      );
+    }
+
+    // 3. Resend Email API (Optional, Free 3,000/month)
+    const resendKey = (process.env.RESEND_API_KEY || '').trim();
+    if (resendKey) {
+      const toEmail = (process.env.RESERVE_TO_EMAIL || 'goldfur_kr@naver.com').trim();
+      const fromEmail = (process.env.RESEND_FROM_EMAIL || 'onboarding@resend.dev').trim();
+      channelNames.push('resend');
+      tasks.push(
+        fetch('https://api.resend.com/emails', {
+          method: 'POST',
+          headers: {
+            'Authorization': `Bearer ${resendKey}`,
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+            from: fromEmail,
+            to: [toEmail],
+            subject: title,
+            html: htmlEmail,
+            text: message
+          })
+        }).then(async (r) => {
+          if (!r.ok) {
+            const text = await r.text().catch(() => '');
+            throw new Error(`resend HTTP ${r.status}: ${text}`);
+          }
+          return 'resend';
+        })
+      );
+    }
+
+    // 4. Telegram Bot Notification (Optional, 100% Free)
     const tgToken = (process.env.TELEGRAM_BOT_TOKEN || '').trim();
     const tgChatId = (process.env.TELEGRAM_CHAT_ID || '').trim();
     if (tgToken && tgChatId) {
@@ -109,8 +195,7 @@ module.exports = async function handler(req, res) {
       );
     }
 
-    // 3. Discord Webhook Notification (Optional, 100% Free)
-    // Set DISCORD_WEBHOOK_URL in Vercel Environment Variables
+    // 5. Discord Webhook Notification (Optional, 100% Free)
     const discordUrl = (process.env.DISCORD_WEBHOOK_URL || '').trim();
     if (discordUrl) {
       channelNames.push('discord');
@@ -135,6 +220,7 @@ module.exports = async function handler(req, res) {
       return res.status(200).json({
         ok: true,
         configured: false,
+        emailSent: false,
         sent: []
       });
     }
@@ -151,9 +237,12 @@ module.exports = async function handler(req, res) {
       }
     });
 
+    const emailSent = sent.includes('naver_smtp') || sent.includes('resend');
+
     return res.status(200).json({
       ok: sent.length > 0,
       configured: true,
+      emailSent,
       sent,
       errors
     });
