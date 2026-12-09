@@ -371,6 +371,10 @@ async function dispatchReservation(record, subjectText, sourceLabel) {
     console.warn('Notify API notice:', err);
   }
 
+  if (apiData.code === 'INVALID_VISIT_DATE') {
+    return { emailOk: false, pushSent: false, invalidDate: true };
+  }
+
   const pushSent = Array.isArray(apiData.sent) && apiData.sent.length > 0;
   let emailOk = Boolean(apiData.emailSent);
 
@@ -422,7 +426,9 @@ async function handleReservationSubmit(event) {
   const btn = document.getElementById('btnSubmitBooking');
   const name = document.getElementById('userName').value.trim();
   const phone = document.getElementById('userPhone').value.trim();
-  const date = document.getElementById('bookDate').value;
+  const dateInput = document.getElementById('bookDate');
+  if (!validateVisitDate(dateInput)) return;
+  const date = dateInput.value;
   const time = document.getElementById('bookTime').value;
   const category = document.getElementById('interestedCat').value;
   const memo = document.getElementById('userMemo').value.trim();
@@ -454,14 +460,19 @@ async function handleReservationSubmit(event) {
   }
 
   try {
-    const { emailOk, pushSent } = await dispatchReservation(
+    const { emailOk, pushSent, invalidDate } = await dispatchReservation(
       bookingRecord,
       `[황금모피] 공장 방문 예약 - ${name}님 (${date} ${time})`,
       '홈페이지 공장방문 섹션'
     );
 
+    if (invalidDate) {
+      validateVisitDate(dateInput);
+      showToast(VISIT_DATE_ERROR);
+      return;
+    }
     if (emailOk || pushSent) {
-      showToast(`✦ [예약 완료] ${name} 고객님 (${date} ${time}) 공장 방문 신청이 정상 접수되었습니다!`);
+      showToast(VISIT_REQUEST_RECEIVED);
       form.reset();
       setDefaultBookingDates();
     } else {
@@ -484,7 +495,9 @@ async function handleModalReservationSubmit(event) {
   const btn = document.getElementById('btnSubmitModalBooking');
   const name = document.getElementById('mUserName').value.trim();
   const phone = document.getElementById('mUserPhone').value.trim();
-  const date = document.getElementById('mBookDate').value;
+  const dateInput = document.getElementById('mBookDate');
+  if (!validateVisitDate(dateInput)) return;
+  const date = dateInput.value;
   const time = document.getElementById('mBookTime').value;
   const category = document.getElementById('mInterestedCat').value;
 
@@ -506,22 +519,27 @@ async function handleModalReservationSubmit(event) {
     console.error('Storage error:', e);
   }
 
-  const originalText = btn ? btn.textContent : '공장 방문 예약 완료하기';
+  const originalText = btn ? btn.textContent : '공장 방문 신청하기';
   if (btn) {
     btn.disabled = true;
     btn.textContent = '예약 신청 전송 중...';
   }
 
   try {
-    const { emailOk, pushSent } = await dispatchReservation(
+    const { emailOk, pushSent, invalidDate } = await dispatchReservation(
       bookingRecord,
       `[황금모피] 공장 방문 예약 (팝업) - ${name}님 (${date} ${time})`,
       '홈페이지 퀵 예약 팝업'
     );
 
-    closeModal('reservationModal');
+    if (invalidDate) {
+      validateVisitDate(dateInput);
+      showToast(VISIT_DATE_ERROR);
+      return;
+    }
     if (emailOk || pushSent) {
-      showToast(`✦ [예약 완료] ${name} 고객님 (${date} ${time}) 공장 방문 신청이 정상 접수되었습니다!`);
+      closeModal('reservationModal');
+      showToast(VISIT_REQUEST_RECEIVED);
       form.reset();
       setDefaultBookingDates();
     } else {
@@ -552,23 +570,26 @@ function showToast(message) {
   }, 4500);
 }
 
-function setDefaultBookingDates() {
-  const tomorrow = new Date();
-  tomorrow.setDate(tomorrow.getDate() + 1);
-  const yyyy = tomorrow.getFullYear();
-  const mm = String(tomorrow.getMonth() + 1).padStart(2, '0');
-  const dd = String(tomorrow.getDate()).padStart(2, '0');
-  const minDate = `${yyyy}-${mm}-${dd}`;
+const VISIT_DATE_ERROR = '한국 시간 기준으로 다음 영업일 이후의 평일을 선택해 주세요.';
+const VISIT_REQUEST_RECEIVED = '방문 신청이 접수되었습니다. 확정 연락을 받으신 뒤 방문해 주세요.';
 
-  const bookDate = document.getElementById('bookDate');
-  const mBookDate = document.getElementById('mBookDate');
-  if (bookDate) {
-    bookDate.min = minDate;
-    bookDate.value = minDate;
-  }
-  if (mBookDate) {
-    mBookDate.min = minDate;
-    mBookDate.value = minDate;
+function validateVisitDate(input, report = true) {
+  const allowed = window.visitDateRules.allows(input.value);
+  input.setCustomValidity(allowed || !input.value ? '' : VISIT_DATE_ERROR);
+  if (!allowed && report) input.reportValidity();
+  return allowed;
+}
+
+function setDefaultBookingDates() {
+  const minDate = window.visitDateRules.nextWeekday();
+  for (const id of ['bookDate', 'mBookDate']) {
+    const input = document.getElementById(id);
+    if (!input) continue;
+    input.min = minDate;
+    input.value = minDate;
+    input.setCustomValidity('');
+    input.oninput = () => validateVisitDate(input, false);
+    input.onchange = () => validateVisitDate(input);
   }
 }
 

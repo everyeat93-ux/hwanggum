@@ -2,6 +2,7 @@
 // All credentials are read exclusively from Vercel Environment Variables (never exposed in public GitHub repo).
 
 const nodemailer = require('nodemailer');
+const { allows } = require('../js/visit-date');
 
 function escapeHtml(str) {
   return String(str || '')
@@ -37,6 +38,10 @@ module.exports = async function handler(req, res) {
 
     if (!name || !phone || !date || !time) {
       return res.status(400).json({ ok: false, error: 'Missing required fields' });
+    }
+
+    if (!allows(date)) {
+      return res.status(400).json({ ok: false, code: 'INVALID_VISIT_DATE' });
     }
 
     const cleanTel = phone.replace(/[^0-9+]/g, '');
