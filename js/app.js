@@ -570,7 +570,7 @@ function showToast(message) {
   }, 4500);
 }
 
-const VISIT_DATE_ERROR = '한국 시간 기준으로 다음 영업일 이후의 평일을 선택해 주세요.';
+const VISIT_DATE_ERROR = '다음 영업일 이후의 날짜를 선택해 주세요. 주말과 12월 25일, 1월 1일은 방문 신청을 받지 않습니다.';
 const VISIT_REQUEST_RECEIVED = '방문 신청이 접수되었습니다. 확정 연락을 받으신 뒤 방문해 주세요.';
 
 function validateVisitDate(input, report = true) {
